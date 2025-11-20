@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tapiador Calculator</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="calculator-container">
+      <div class="calculator">
+        <div class="calculator-header">
+          <button class="history-toggle" title="Show History">
+            <i class="fas fa-history"></i>
+          </button>
+          <div class="calculator-title">MODERN CALCULATOR</div>
+        </div>
+        <div class="display-container">
+          <div class="previous-operand"></div>
+          <div class="current-operand">0</div>
+        </div>
+        <div class="buttons">
+          <button class="clear"><i class="fas fa-broom"></i></button>
+          <button class="delete"><i class="fas fa-backspace"></i></button>
+          <button class="operator" data-operation="÷">
+            <i class="fas fa-divide"></i>
+          </button>
+          <button class="operator" data-operation="*">
+            <i class="fas fa-times"></i>
+          </button>
+
+          <button class="number" data-number="7">7</button>
+          <button class="number" data-number="8">8</button>
+          <button class="number" data-number="9">9</button>
+          <button class="operator" data-operation="-">
+            <i class="fas fa-minus"></i>
+          </button>
+
+          <button class="number" data-number="4">4</button>
+          <button class="number" data-number="5">5</button>
+          <button class="number" data-number="6">6</button>
+          <button class="operator" data-operation="+">
+            <i class="fas fa-plus"></i>
+          </button>
+
+          <button class="number" data-number="1">1</button>
+          <button class="number" data-number="2">2</button>
+          <button class="number" data-number="3">3</button>
+          <button class="equals"><i class="fas fa-equals"></i></button>
+
+          <button class="number zero" data-number="0">0</button>
+          <button class="number" data-number=".">
+            <i class="fas fa-circle"></i>
+          </button>
+        </div>
+        <div class="calculator-footer">Tapiador, Kathleen M.</div>
+      </div>
+      
+      <!-- History Panel -->
+      <div class="history-panel hidden">
+        <div class="history-header">
+          <h3>Calculation History</h3>
+          <div class="history-actions">
+            <button class="clear-history" title="Clear History">
+              <i class="fas fa-trash"></i>
+            </button>
+            <button class="close-history" title="Close History">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+        <div class="history-list">
+          <!-- History items will be added here dynamically -->
+        </div>
+      </div>
+    </div>
+    <script src="calculator.js"></script>
+  </body>
+</html>

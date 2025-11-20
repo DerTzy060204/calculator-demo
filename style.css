@@ -1,0 +1,330 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ea66dd 0%, #000000 100%);
+  padding: 20px;
+}
+
+.calculator-container {
+  display: flex;
+  gap: 20px;
+  max-width: 800px;
+  width: 100%;
+  position: relative;
+}
+
+.calculator {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  width: 360px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.calculator-header {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px 10px;
+  position: relative;
+}
+
+.history-toggle {
+  background: rgba(108, 92, 231, 0.7);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  margin-right: 15px;
+}
+
+.history-toggle:hover {
+  background: rgba(108, 92, 231, 0.9);
+  transform: translateY(-2px);
+}
+
+.calculator-title {
+  text-align: center;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  flex: 1;
+  margin-right: 40px; /* Balance the space for the toggle button */
+}
+
+.display-container {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 25px 20px;
+  text-align: right;
+  color: white;
+  position: relative;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.previous-operand {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+  min-height: 25px;
+  margin-bottom: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.current-operand {
+  font-size: 2.8rem;
+  font-weight: 300;
+  word-wrap: break-word;
+  word-break: break-all;
+  line-height: 1.2;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 25px;
+}
+
+button {
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 1.5rem;
+  height: 70px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.operator {
+  background: rgba(255, 149, 0, 0.8);
+}
+
+.operator:hover {
+  background: rgba(255, 149, 0, 0.9);
+}
+
+.equals {
+  background: rgba(255, 149, 0, 0.9);
+  grid-column: span 1;
+}
+
+.clear,
+.delete {
+  background: rgba(108, 92, 231, 0.7);
+}
+
+.clear:hover,
+.delete:hover {
+  background: rgba(108, 92, 231, 0.9);
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+.calculator-footer {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8rem;
+  padding: 10px 0 20px;
+}
+
+/* History Panel Styles */
+.history-panel {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  width: 360px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  left: 380px;
+  top: 0;
+  z-index: 10;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.history-panel.hidden {
+  transform: translateX(-20px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.history-header h3 {
+  font-weight: 500;
+  font-size: 1.2rem;
+}
+
+.history-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.clear-history,
+.close-history {
+  background: rgba(255, 87, 87, 0.7);
+  height: 40px;
+  width: 40px;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+
+.clear-history:hover,
+.close-history:hover {
+  background: rgba(255, 87, 87, 0.9);
+}
+
+.history-list {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  max-height: 500px;
+}
+
+.history-item {
+  padding: 12px;
+  margin-bottom: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  border-left: 3px solid rgba(255, 149, 0, 0.8);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.history-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(5px);
+}
+
+.history-expression {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 5px;
+}
+
+.history-result {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: white;
+}
+
+.history-empty {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 30px 0;
+  font-style: italic;
+}
+
+/* Mobile Responsive */
+@media (max-width: 800px) {
+  .calculator-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .history-panel {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 360px;
+    z-index: 100;
+  }
+  
+  .history-panel.hidden {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 99;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+  
+  .overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .calculator {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  button {
+    height: 65px;
+    font-size: 1.3rem;
+  }
+
+  .current-operand {
+    font-size: 2.4rem;
+  }
+  
+  .history-list {
+    max-height: 250px;
+  }
+  
+  .history-panel {
+    width: 95%;
+  }
+}
